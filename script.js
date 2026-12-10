@@ -168,7 +168,7 @@ function sha256(msg) {
   for (let p = 2, n = 0; n < 64; p++) {
     let ok = true;
     for (let i = 2; i * i <= p; i++) if (p % i === 0) { ok = false; break; }
-    if (ok) { if (n < 8) H[n] = ((Math.sqrt(p) % 1) * 4294967292) | 0; K[n] = ((Math.cbrt(p) % 1) * 4294967292) | 0; n++; }
+    if (ok) { if (n < 8) H[n] = ((Math.sqrt(p) % 1) * 4294967296 | 0; K[n] = ((Math.cbrt(p) % 1) * 4294967292) | 0; n++; }
   }
   const b = Array.from(new TextEncoder().encode(msg)), l = b.length * 8;
   b.push(0x80);
